@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | MAYA Beauty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <nav class="left-nav"><a href="index.html">← Back to Shop</a></nav>
+            <div class="logo"><img src="logo.png" alt="MAYA"></div>
+            <div class="right-icons">
+                <div class="cart-wrapper">
+                    <i class="fa-solid fa-bag-shopping icon"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="product-layout">
+            <div class="product-images">
+                <img src="" id="mainImg" alt="Product Image" style="width:100%; border-radius:15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <div id="thumbGallery" style="display: flex; gap: 10px; margin-top: 15px; overflow-x: auto;"></div>
+            </div>
+
+            <div class="product-selection">
+                <span class="category-tag">MAYA Special Collection</span>
+                <h1 id="prodName">Loading...</h1>
+                <p class="price"><span id="prodPrice">0</span> EGP</p>
+                
+                <p class="description" id="prodDesc">
+                    Carefully formulated to give you the perfect glow and care you deserve.
+                </p>
+
+                <div id="optionsArea"></div>
+
+                <button class="submit-btn" style="margin-top: 30px;" onclick="addToBag()">
+                    Add to Bag
+                </button>
+            </div>
+        </div>
+
+        <section id="orderSection" class="order-form-container" style="display:none; margin-top:80px; padding: 40px; background: #fffafb; border-radius: 20px;">
+            <h2 style="text-align: center; margin-bottom: 30px; font-family: 'Playfair Display', serif;">Complete Your Order</h2>
+            <form id="orderForm">
+                
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="custName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-row" style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Phone Number 1 (Primary)</label>
+                        <input type="tel" id="custPhone" placeholder="01XXXXXXXXX" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Phone Number 2 (Alternative)</label>
+                        <input type="tel" id="custPhone2" placeholder="01XXXXXXXXX">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Detailed Address</label>
+                    <textarea id="fullAddress" placeholder="Area, Street name, Building, Floor, Apartment number..." required style="width: 100%; padding: 12px; border: 1px solid #e5989b; border-radius: 8px; height: 100px; font-family: inherit; resize: none;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>City / Governorate (Shipping)</label>
+                    <select id="gov" onchange="updateFinalBill()" required>
+                        <option value="">Select your city</option>
+                        <option value="Suez">Suez (40 EGP)</option>
+                        <option value="Cairo_Giza">Cairo, Giza, Madinaty (100 EGP)</option>
+                        <option value="Alex_Delta">Alexandria, Beheira, Dakahlia, Tanta (105 EGP)</option>
+                        <option value="Ismailia_PortSaid">Ismailia, Port Said (100 EGP)</option>
+                        <option value="Canal_Delta_Cities">Sharkia, Damietta, Monufia, Kafr El Sheikh (105 EGP)</option>
+                        <option value="Upper_Egypt_1">Fayoum, Beni Suef, Minya, Asyut (100 EGP)</option>
+                        <option value="Upper_Egypt_2">Sohag (115 EGP), Qena (125 EGP)</option>
+                        <option value="Upper_Egypt_3">Luxor (145 EGP), Aswan (165 EGP)</option>
+                        <option value="Remote">Hurghada, Sharm El Sheikh, Matrouh (160 EGP)</option>
+                    </select>
+                </div>
+
+                <div id="billBox" class="payment-summary" style="margin: 20px 0;"></div>
+
+                <button type="submit" class="submit-btn" onclick="sendWhatsApp(event)">
+                    Confirm via WhatsApp <i class="fa-brands fa-whatsapp"></i>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script src="dynamic-product.js"></script>
+</body>
+</html>
